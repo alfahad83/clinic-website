@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عيادة أُنس الطبية</title>
+<meta name="claude:search" content="Arabic right-to-left website for a family medical clinic. Visitors browse six specialties, the team, check-up packages, answers and short health articles, then build an appointment request by specialty, day and time. White, deep blue and scrub-blue bands with clinic photography and a red accent. Also: clinic landing page, medical website, موقع عيادة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b1a2b);--ink:light-dark(#10273f,#e9f1f9);--mut:light-dark(#4a5f74,#a9bccf);
+--card:light-dark(#fff,#13283f);--stone:light-dark(#f2f1ed,#0f2236);
+--sky:light-dark(#bdd7f1,#1b3f66);--deep:#12365e;--deep2:#0d294a;--link:light-dark(#12508f,#9cc8f5);
+--red:#cb2c38;--sel:light-dark(#12365e,#e9f1f9);--seli:light-dark(#fff,#10273f);--line:light-dark(#d5dde5,#2a4159);--head:'Alexandria','Segoe UI',Tahoma,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--head);line-height:1.35;text-wrap:balance}
+h2{font-size:clamp(27px,3.5vw,44px);font-weight:700;line-height:1.3}
+h3{font-size:20px;font-weight:600}
+a{color:inherit}button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.band{padding-block:clamp(56px,7.5vw,108px);padding-inline:max(5vw,18px)}
+.in{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;border:0;border-radius:10px;background:var(--red);color:#fff;font:600 16px/1.4 var(--head);text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:#ad1f2b}.btn:active{transform:scale(.98)}
+.btn.line{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}.btn.line:hover{background:rgba(128,160,195,.2)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.on .w{animation:lit .5s both}@keyframes lit{from{opacity:.2}}
+
+/* header */
+header{position:sticky;top:12px;z-index:20;margin:12px max(2.5vw,12px) -84px;height:72px;background:var(--card);border-radius:16px;box-shadow:0 6px 28px rgba(8,26,48,.18);display:flex;align-items:center;gap:22px;padding-inline:20px 12px}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px/1 var(--head);text-decoration:none;white-space:nowrap}
+.logo svg{width:38px;height:38px}
+nav{display:flex;gap:2px;margin-inline:auto}
+nav a{padding:10px 13px;border-radius:8px;text-decoration:none;font-weight:500;white-space:nowrap}nav a:hover{background:var(--sky)}
+.tel{display:flex;gap:8px;align-items:center;text-decoration:none;font-weight:600}
+header .btn{min-height:48px;padding-inline:20px;white-space:nowrap}
+#menu{display:none;width:48px;height:48px;border:0;border-radius:10px;background:var(--sky);place-items:center}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:min(800px,96svh);background:var(--deep);color:#fff}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:130px max(5vw,18px) 150px;padding-inline-end:clamp(24px,4vw,64px)}
+.hero h1{font-size:clamp(33px,4.1vw,56px);font-weight:700;line-height:1.28}
+.hero p{margin-top:20px;font-size:18px;color:#d5e4f3;max-width:34em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero figure{position:relative;overflow:hidden}.hero figure img{position:absolute;inset:0;object-position:42% 30%;animation:ease 9s ease-out both}
+@keyframes ease{from{transform:scale(1.09)}}
+.state{position:absolute;inset-inline-start:24px;bottom:86px;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border-radius:10px;padding:9px 16px;font-weight:600;font-size:15px}
+.state i{width:10px;height:10px;border-radius:50%;background:var(--red)}.state.open i{background:#1f9d61}
+.quick{position:relative;z-index:2;margin:-62px auto 0;width:min(1240px,90vw);background:var(--card);border-radius:16px;box-shadow:0 14px 44px rgba(8,26,48,.2);padding:22px;display:grid;grid-template-columns:1.2fr 1fr auto;gap:16px;align-items:end}
+label,.lab{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+select,input,textarea{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 14px;font-size:16px}
+textarea{min-height:88px;resize:vertical}
+
+/* marquee */
+.mq{overflow:hidden;background:var(--sky);margin-top:clamp(52px,6vw,84px);padding-block:20px}
+.mq div{display:flex;width:max-content;animation:go 46s linear infinite}
+.mq span{font:600 clamp(20px,2.4vw,30px)/1.4 var(--head);padding-inline:26px;display:flex;align-items:center;gap:52px;white-space:nowrap}
+.mq span::after{content:"";width:16px;height:16px;background:linear-gradient(var(--red) 0 0) center/100% 5px no-repeat,linear-gradient(var(--red) 0 0) center/5px 100% no-repeat}
+@keyframes go{to{transform:translateX(50%)}}
+
+/* about */
+.about .big{font:600 clamp(24px,3vw,38px)/1.6 var(--head);max-width:26em}
+.about .row{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;margin-top:44px}
+.about figure{border-radius:16px;overflow:hidden;min-height:340px}
+.hours{background:var(--deep);color:#fff;border-radius:16px;padding:30px;display:flex;flex-direction:column}
+.hours dl{margin-top:14px}
+.hours dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:8px}
+.hours .today{background:var(--sky);color:var(--ink);font-weight:600}
+.hours .em{margin-top:auto;padding-top:18px;color:#d5e4f3;font-size:16px}
+.hours .em a{color:#fff;font-weight:600}
+
+/* services */
+.svc{background:var(--sky)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}.top h2{max-width:17em}
+.svc .g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:20px}
+.tabs{display:grid;gap:10px}
+.tabs button{display:flex;align-items:center;gap:14px;min-height:68px;padding:10px 20px;border:0;border-radius:12px;background:var(--card);font:600 18px/1.4 var(--head);text-align:start;transition:background .2s}
+.tabs button:hover{background:var(--bg)}.tabs [aria-selected=true],.tabs [aria-selected=true]:hover{background:var(--sel);color:var(--seli)}
+.pane{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:16px;overflow:hidden}
+.pane figure{min-height:300px;position:relative}.pane img{position:absolute;inset:0;object-position:50% 10%}
+.pane .b{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.pane h3{font-size:26px}.pane .btn{margin-top:auto}
+.ticks{display:grid;gap:8px}.ticks li{display:flex;gap:10px;align-items:flex-start}.ticks .ic{width:20px;height:20px;margin-top:5px;color:var(--red);stroke-width:2.6}
+
+/* care tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:300px;gap:20px}
+.tiles .h{display:flex;flex-direction:column;justify-content:center;gap:14px;padding-inline-end:16px}.tiles .h p{color:var(--mut)}
+.tiles figure{position:relative;border-radius:16px;overflow:hidden;color:#fff;background:var(--deep)}
+.tiles img{transition:transform .6s}.tiles figure:hover img{transform:scale(1.05)}
+.tiles figcaption{position:absolute;inset:auto 0 0;padding:70px 22px 18px;background:linear-gradient(transparent,rgba(7,25,48,.9) 55%);line-height:1.6;font-size:16px}
+.tiles h3{margin-bottom:2px}
+
+/* team */
+.team{background:var(--stone)}
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.docs li{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.docs figure{aspect-ratio:1/1.08;position:relative}.docs img{position:absolute;inset:0}.docs div{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.docs p{color:var(--mut);font-size:16px;line-height:1.65}.docs small{font-size:14px;font-weight:600}
+.docs button,.more{background:none;border:0;padding:10px 0;min-height:44px;margin-top:auto;text-align:start;font-weight:600;color:var(--link);display:flex;align-items:center;gap:8px}
+.docs button .ic,.more .ic{width:18px;height:18px;transition:transform .2s}.docs button:hover .ic,.more:hover .ic{transform:translateX(-5px)}
+
+/* visit */
+.visit .g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:stretch}
+.visit figure{border-radius:16px;overflow:hidden;min-height:320px}
+.steps{margin-top:34px;display:grid}
+.steps li{position:relative;padding:0 48px 28px 0}
+.steps li::before{content:"";position:absolute;right:4px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:5px solid var(--red)}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:12px;top:30px;bottom:-4px;width:2px;background:var(--line)}
+.steps p{color:var(--mut)}
+
+/* packages */
+.pk{background:var(--deep);color:#fff}
+.pk .g{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:20px;align-items:center}
+.pk li.c{background:var(--deep2);border-radius:16px;padding:30px;display:flex;flex-direction:column;gap:18px}
+.pk li.c.m{background:#fff;color:#10273f;padding-block:44px}
+.pk .pr{font:700 44px/1.1 var(--head)}.pk .pr small{font-size:17px;font-weight:500}
+.pk .c:not(.m) .ticks .ic{color:#bdd7f1}.pk .note{margin-top:20px;color:#d5e4f3;font-size:15px}
+.pk .top p{color:#d5e4f3;max-width:28em}
+
+/* booking */
+.bk .g{display:grid;grid-template-columns:1.7fr 1fr;gap:24px;align-items:start}
+.bk form{display:grid;gap:30px}.bk fieldset{border:0;margin:0;padding:0}.bk legend{font:600 19px/1.4 var(--head);padding:0;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button,.days button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-height:48px;padding:8px 16px;font-weight:500}
+.chips button:hover,.days button:not(:disabled):hover{border-color:var(--ink)}
+[aria-pressed=true],.chips [aria-pressed=true]:hover{background:var(--sel)!important;border-color:var(--sel)!important;color:var(--seli)}
+.days{display:flex;gap:10px;overflow-x:auto;padding:3px 3px 12px;scroll-snap-type:x proximity}
+.days button{flex:none;width:82px;display:grid;justify-items:center;line-height:1.45;padding:10px 4px;scroll-snap-align:start;font-size:15px}
+.days b{font:600 22px/1.4 var(--head)}.days button:disabled{opacity:.42;cursor:not-allowed;border-style:dashed}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.full{grid-column:1/-1}
+.err{color:light-dark(#b01e2a,#ff9da4);font-size:15px;font-weight:500;min-height:0}
+.sum{position:sticky;top:104px;background:var(--sky);border-radius:16px;padding:28px}
+.sum dl{margin:16px 0 22px}.sum dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.sum dd{font-weight:600;text-align:end}.sum .btn{width:100%}.sum p{font-size:15px;margin-top:12px}
+.sum .btn+.btn{margin-top:10px}
+
+/* faq */
+.faq{background:var(--stone)}.faq .g{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(24px,5vw,72px);align-items:start}
+.faq .s{display:grid;gap:18px;justify-items:start}
+details{border-bottom:1.5px solid var(--line)}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;padding-block:14px;font:600 18px/1.55 var(--head)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:16px;height:16px;flex:none;background:linear-gradient(var(--red) 0 0) center/100% 3px no-repeat,linear-gradient(var(--red) 0 0) center/3px 100% no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}details p{padding-bottom:22px;color:var(--mut);max-width:42em}
+
+/* articles */
+.arts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.arts li{display:flex;flex-direction:column;gap:12px}.arts figure{aspect-ratio:3/2;border-radius:16px;overflow:hidden}.arts p{color:var(--mut)}
+dialog{border:0;border-radius:16px;padding:0;width:min(660px,92vw);max-height:86vh;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(6,20,38,.65)}
+dialog .d{padding:30px clamp(20px,5vw,40px) 36px;display:grid;gap:16px}dialog .x{position:sticky;top:0;justify-self:end}
+dialog h2{font-size:27px}dialog li{display:flex;gap:10px}dialog .w2{background:var(--sky);border-radius:10px;padding:14px 18px;font-weight:500}
+
+footer{background:var(--deep2);color:#d5e4f3}
+footer .g{display:grid;grid-template-columns:1.5fr 1fr 1.3fr;gap:36px}
+footer h3{color:#fff;margin-bottom:10px}footer .logo{color:#fff;margin-bottom:14px}
+footer li a{display:inline-block;padding-block:7px;text-decoration:none}footer li a:hover{text-decoration:underline}
+footer .end{margin-top:44px;padding-top:20px;border-top:1px solid #2b4a6d;font-size:14px}
+
+@media(max-width:1120px){.tel{display:none}nav{display:none;position:absolute;inset:80px 0 auto;background:var(--card);border-radius:16px;box-shadow:0 14px 40px rgba(8,26,48,.28);padding:12px;flex-direction:column}nav.show{display:flex}nav a{padding:12px 16px}#menu{display:grid}header .btn{margin-inline-start:auto}header{gap:12px}
+.docs{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr 1fr;grid-auto-rows:270px}}
+@media(max-width:900px){.svc .g,.visit .g,.bk .g,.faq .g,.about .row,.pk .g{grid-template-columns:minmax(0,1fr)}
+.tabs{grid-template-columns:1fr 1fr}.tabs button{padding-inline:14px;font-size:16px;gap:10px}.sum{position:static}.pk li.c.m{order:-1;padding-block:34px}.arts{grid-template-columns:1fr}.arts li{display:grid;grid-template-columns:.7fr 1fr;gap:6px 20px}.arts figure{grid-row:span 3}footer .g{grid-template-columns:1fr 1fr}footer .g>:first-child{grid-column:1/-1}}
+@media(max-width:700px){body{font-size:16px}
+.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero figure{order:-1;height:48svh;min-height:330px;background:#b3b1ae}.hero figure img{top:52px;height:calc(100% - 52px)}.hero .txt{padding:32px 18px 100px}.hero p{margin-top:14px;font-size:17px}.hero .acts{margin-top:24px}.hero .acts .btn{flex:1 1 150px;padding-inline:12px}.state{bottom:16px;inset-inline-start:18px}
+.quick{grid-template-columns:minmax(0,1fr);padding:18px}.pane{grid-template-columns:minmax(0,1fr)}.pane figure{min-height:230px}
+header{margin-inline:12px;padding-inline:14px 10px}.logo{font-size:18px}header .btn{padding-inline:14px;font-size:15px}}
+@media(max-width:520px){.docs{gap:12px}.docs div{padding:14px}.docs h3{font-size:17px}.docs p{display:none}.tiles{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.tiles figure{height:240px}.tiles .h{padding-bottom:10px}.two{grid-template-columns:minmax(0,1fr)}.arts li{display:flex}footer .g{grid-template-columns:minmax(0,1fr)}.tabs button .ic{display:none}.tabs button{min-height:56px}.hours{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.mq{overflow-x:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-family" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></symbol>
+<symbol id="i-kids" viewBox="0 0 24 24"><path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></symbol>
+<symbol id="i-dental" viewBox="0 0 24 24"><path d="M12 5.500C10.500 4 9 3 7 3 4.500 3 3 5 3 8c0 3 1.500 4.500 2 7.500.4 2.700.8 5.500 2.500 5.500 1.800 0 1.700-6 4.500-6s2.700 6 4.500 6c1.700 0 2.100-2.800 2.500-5.500.5-3 2-4.500 2-7.500 0-3-1.500-5-4-5-2 0-3.500 1-5 2.500z"/></symbol>
+<symbol id="i-women" viewBox="0 0 24 24"><path d="M19 14c1.490-1.460 3-3.210 3-5.500A5.500 5.500 0 0 0 16.500 3c-1.760 0-3 .5-4.500 2-1.500-1.500-2.740-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7Z"/></symbol>
+<symbol id="i-internal" viewBox="0 0 24 24"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+<symbol id="i-rehab" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-tel" viewBox="0 0 24 24"><path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.800 19.800 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.120 4.180 2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720c.13.96.36 1.900.7 2.810a2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45c.91.34 1.850.57 2.810.7A2 2 0 0 1 22 16.920z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="mark" viewBox="0 0 40 40"><path d="M14 4h12a2 2 0 0 1 2 2v6h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6v6a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2v-6H6a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2h6V6a2 2 0 0 1 2-2z" fill="#2f74bd"/><path d="M20 28.500c-5-3.300-8.500-6.300-8.500-10A4.500 4.500 0 0 1 20 16.300a4.500 4.500 0 0 1 8.500 2.200c0 3.700-3.500 6.700-8.500 10z" fill="#fff"/><circle cx="33" cy="7" r="4" fill="#cb2c38"/></symbol>
+</defs></svg>
+
+<header>
+  <a class="logo" href="#home"><svg aria-hidden="true"><use href="#mark"/></svg><span data-c="name"></span></a>
+  <nav id="nav" aria-label="القائمة الرئيسية"><a href="#about">العيادة</a><a href="#services">التخصصات</a><a href="#team">الفريق</a><a href="#packages">الباقات</a><a href="#faq">الأسئلة</a><a href="#articles">مقالات</a><a href="#contact">تواصل</a></nav>
+  <a class="tel" data-tel><svg class="ic"><use href="#i-tel"/></svg><span class="ltr" data-c="phone"></span></a>
+  <a class="btn" href="#booking">احجز موعدًا</a>
+  <button id="menu" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav"><svg class="ic"><use href="#i-menu"/></svg></button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="txt">
+    <h1>طبيب يعرف عائلتك، ويتابعها في كل زيارة</h1>
+    <p>طب أسرة وأطفال وأسنان وباطنية وتأهيل في عيادة واحدة. تبدأ بالكشف، وتخرج بخطة علاج واضحة وموعد متابعة.</p>
+    <div class="acts"><a class="btn" href="#booking"><svg class="ic"><use href="#i-cal"/></svg>احجز موعدًا</a><a class="btn line" href="#team">تعرّف على الفريق</a></div>
+  </div>
+  <figure><img src="img/hero.jpg" alt="مريضة مبتسمة تتحدث مع ممرض يمسك بيدها"><span class="state" id="state"><i></i><span></span></span></figure>
+</section>
+
+<form class="quick" id="quick">
+  <div><label for="q-svc">ما التخصص الذي تحتاجه؟</label><select id="q-svc"></select></div>
+  <div><span class="lab">أقرب يوم متاح للتخصص</span><div id="q-day" style="min-height:52px;display:flex;align-items:center;font:600 19px/1.4 var(--head)"></div></div>
+  <button class="btn">اختر الوقت</button>
+</form>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band about" id="about"><div class="in">
+  <p class="big" data-words>في عيادة أُنس يجتمع ملفك الطبي كله في مكان واحد، فلا تعيد شرح حالتك من البداية عند كل طبيب، ولا تنتقل بين العيادات بحثًا عن إجابة.</p>
+  <div class="row">
+    <figure><img src="img/team.jpg" alt="أربعة من الفريق الطبي في ردهة العيادة" loading="lazy"></figure>
+    <div class="hours"><h3>ساعات العمل</h3><dl id="hours"></dl><p class="em">في الحالات الطارئة لا تنتظر الموعد، اتصل بالإسعاف على <a href="tel:997">997</a>.</p></div>
+  </div>
+</div></section>
+
+<section class="band svc" id="services"><div class="in">
+  <div class="top"><h2 data-words>ستة تخصصات تغطي احتياج العائلة اليومي</h2><a class="btn line" href="#booking">احجز مباشرة</a></div>
+  <div class="g"><div class="tabs" id="tabs" role="tablist" aria-label="التخصصات"></div><div class="pane" id="pane" role="tabpanel"></div></div>
+</div></section>
+
+<section class="band"><div class="in tiles" id="tiles">
+  <div class="h"><h2 data-words>تفاصيل تجعل الزيارة أسهل</h2><p>من باب العيادة حتى ما بعد عودتك إلى البيت.</p></div>
+</div></section>
+
+<section class="band team" id="team"><div class="in">
+  <div class="top"><h2 data-words>الفريق الذي سيستقبلك</h2></div><ul class="docs" id="docs"></ul>
+</div></section>
+
+<section class="band visit"><div class="in g">
+  <figure><img src="img/visit.jpg" alt="طبيب يستمع إلى مراجع على مكتبه" loading="lazy"></figure>
+  <div><h2 data-words>كيف تسير زيارتك الأولى</h2>
+  <ol class="steps">
+    <li><h3>ترسل طلب الموعد</h3><p>تختار التخصص واليوم والوقت المناسب، ونتصل بك لتأكيده.</p></li>
+    <li><h3>تصل قبل الموعد بعشر دقائق</h3><p>أحضر الهوية، وبطاقة التأمين إن وجدت، وأسماء أدويتك، وآخر تحاليل لديك.</p></li>
+    <li><h3>كشف وقياسات</h3><p>يأخذ التمريض الضغط والحرارة والوزن، ثم يجلس معك الطبيب ويسمع منك.</p></li>
+    <li><h3>خطة مكتوبة ومتابعة</h3><p>تخرج بالتشخيص والوصفة والخطوة التالية، مع موعد متابعة عند الحاجة.</p></li>
+  </ol></div>
+</div></section>
+
+<section class="band pk" id="packages"><div class="in">
+  <div class="top"><h2 data-words>باقات الفحص الدوري</h2><p>كل باقة تنتهي بجلسة مع الطبيب لشرح النتائج.</p></div>
+  <ul class="g" id="pk"></ul><p class="note">الأسعار والمحتويات تجريبية وتُستبدل بقائمة العيادة المعتمدة.</p>
+</div></section>
+
+<section class="band bk" id="booking"><div class="in">
+  <div class="top"><h2 data-words>اطلب موعدك</h2></div>
+  <div class="g">
+  <form id="form" novalidate>
+    <fieldset><legend>التخصص</legend><div class="chips" id="b-svc"></div></fieldset>
+    <fieldset><legend>اليوم</legend><div class="days" id="b-day"></div></fieldset>
+    <fieldset><legend>الوقت المفضل</legend><div class="chips" id="b-time"></div></fieldset>
+    <fieldset><legend>بياناتك</legend><div class="two">
+      <div><label for="f-name">الاسم</label><input id="f-name" autocomplete="name" maxlength="60"></div>
+      <div><label for="f-phone">رقم الجوال</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right" maxlength="16"></div>
+      <div class="full"><label for="f-note">سبب الزيارة (اختياري)</label><textarea id="f-note" maxlength="300"></textarea></div>
+    </div></fieldset>
+  </form>
+  <aside class="sum" aria-live="polite" id="sum"></aside>
+  </div>
+</div></section>
+
+<section class="band faq" id="faq"><div class="in g">
+  <div class="s"><h2 data-words>أسئلة يكثر تكرارها</h2><p>لم تجد سؤالك؟ اتصل بالاستقبال خلال ساعات العمل.</p><a class="btn" data-tel><svg class="ic"><use href="#i-tel"/></svg><span class="ltr" data-c="phone"></span></a></div>
+  <div id="faqs"></div>
+</div></section>
+
+<section class="band" id="articles"><div class="in">
+  <div class="top"><h2 data-words>معلومات تفيدك قبل زيارة الطبيب</h2></div><ul class="arts" id="arts"></ul>
+</div></section>
+</main>
+
+<footer class="band" id="contact"><div class="in">
+  <div class="g">
+    <div><a class="logo" href="#home"><svg aria-hidden="true"><use href="#mark"/></svg><span data-c="name"></span></a><p style="max-width:26em">رعاية أولية وتخصصات يومية لكل أفراد العائلة.</p></div>
+    <div><h3>الموقع</h3><ul><li><a href="#services">التخصصات</a></li><li><a href="#team">الفريق</a></li><li><a href="#packages">باقات الفحص</a></li><li><a href="#booking">طلب موعد</a></li></ul></div>
+    <div><h3>تواصل</h3><ul><li><a data-tel><span class="ltr" data-c="phone"></span></a></li><li><a data-mail><span class="ltr" data-c="email"></span></a></li><li data-c="address" style="padding-block:7px"></li></ul></div>
+  </div>
+  <p class="end">اسم العيادة وبيانات التواصل والمواعيد تجريبية، والصور تعبيرية من StockSnap برخصة CC0. المعلومات الصحية هنا عامة ولا تغني عن استشارة الطبيب.</p>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t"><div class="d" id="dlg-b"></div></dialog>
+
+<script>
+/* ===== بيانات العيادة: عدّل هنا ===== */
+const CLINIC = {
+  name: 'عيادة أُنس',
+  phone: '011 555 0123',
+  whatsapp: '',            // مثال: 9665XXXXXXXX ، وعند تعبئته يظهر زر الإرسال عبر واتساب
+  email: 'hello@uns-clinic.example',
+  address: 'الرياض، حي تجريبي، شارع العيادة',
+  // الأحد=0 … السبت=6 ، [فتح, إغلاق] بنظام 24 ساعة ، null = مغلق
+  hours: { 6:[9,22], 0:[9,22], 1:[9,22], 2:[9,22], 3:[9,22], 4:[9,22], 5:[16,22] }
+};
+const SERVICES = [
+  { id:'family', t:'طب الأسرة', img:'family', days:[6,0,1,2,3,4,5], d:'نقطة البداية لأي شكوى. يكشف الطبيب، ويعالج، ويحوّلك إلى التخصص المناسب إذا احتجت.', l:['نزلات البرد والحرارة والالتهابات','الفحص الدوري وقراءة التحاليل','تجديد وصفات الأدوية المزمنة','التقارير والإجازات المرضية'] },
+  { id:'kids', t:'طب الأطفال', img:'kids', days:[6,0,1,2,3,4], d:'من الأيام الأولى بعد الولادة حتى سن المراهقة، مع متابعة النمو في كل زيارة.', l:['متابعة الوزن والطول والتطور','التطعيمات حسب الجدول','الحرارة والسعال واضطرابات المعدة','الحساسية والربو'] },
+  { id:'dental', t:'الأسنان', img:'dental', days:[6,0,1,2,3,4], d:'فحص وتنظيف وعلاج، مع شرح الخيارات والتكلفة قبل البدء.', l:['الفحص والتنظيف الدوري','الحشوات وعلاج العصب','علاج أسنان الأطفال','علاج التهابات اللثة'] },
+  { id:'women', t:'النساء والحمل', img:'women', days:[0,1,2,3], d:'متابعة الحمل شهرًا بشهر، وعناية بصحة المرأة في كل مرحلة.', l:['متابعة الحمل وما بعد الولادة','اضطرابات الدورة والهرمونات','الفحص الدوري للمرأة','الاستشارة قبل الحمل'] },
+  { id:'internal', t:'الباطنية', img:'internal', days:[6,1,3], d:'تشخيص ومتابعة الأمراض المزمنة بخطة تناسب نمط حياتك.', l:['السكري وضغط الدم','الغدة الدرقية والكوليسترول','آلام المعدة والقولون','مراجعة الأدوية المتعددة'] },
+  { id:'rehab', t:'العلاج الطبيعي', img:'rehab', days:[6,0,2,4], d:'جلسات فردية لاستعادة الحركة وتخفيف الألم، مع تمارين تكملها في البيت.', l:['آلام الظهر والرقبة','التأهيل بعد العمليات والكسور','إصابات الملاعب','تحسين التوازن لكبار السن'] }
+];
+const TILES = [
+  ['waiting','انتظار هادئ','مقاعد متباعدة، ونبلغك إذا تأخر الطبيب عن موعدك.'],
+  ['access','دخول سهل لكبار السن','مداخل مستوية وكرسي متحرك عند الباب.'],
+  ['tools','أدوات معقمة لكل مريض','تُفتح العبوة المعقمة أمامك قبل بدء الإجراء.'],
+  ['file','ملف طبي واحد','وصفاتك ونتائجك محفوظة ويطلع عليها طبيبك في كل زيارة.'],
+  ['call','متابعة بعد الزيارة','اتصال للاطمئنان بعد الإجراءات والحالات التي تحتاج متابعة.']
+];
+/* أضف اسم كل طبيب في name ليظهر فوق التخصص */
+const TEAM = [
+  { name:'', role:'طبيب الأسرة', img:'doc1', svc:'family', d:'الكشف العام والفحص الدوري وتجديد الوصفات.' },
+  { name:'', role:'طبيب الباطنية', img:'doc2', svc:'internal', d:'السكري والضغط والأمراض المزمنة.' },
+  { name:'', role:'طبيبة الأطفال', img:'doc3', svc:'kids', d:'نمو الطفل والتطعيمات وأمراض الصغار.' },
+  { name:'', role:'أخصائية العلاج الطبيعي', img:'doc4', svc:'rehab', d:'التأهيل وآلام الظهر والرقبة والمفاصل.' }
+];
+const PACKS = [
+  { t:'الفحص الأساسي', p:290, svc:'family', l:['صورة الدم الكاملة','سكر الدم الصائم','وظائف الكلى والكبد','قياس الضغط والوزن'] },
+  { t:'الفحص الشامل', p:690, svc:'family', m:1, l:['كل ما في الفحص الأساسي','الدهون والكوليسترول','السكر التراكمي والغدة الدرقية','فيتامين د ومخزون الحديد','تخطيط القلب'] },
+  { t:'فحص الطفل', p:240, svc:'kids', l:['قياس النمو ومقارنته بالعمر','فحص النظر والسمع الأولي','صورة الدم ومخزون الحديد','مراجعة سجل التطعيمات'] }
+];
+const FAQ = [
+  ['هل تقبلون التأمين الطبي؟','أخبرنا باسم شركة التأمين وفئة البطاقة عند تأكيد الموعد، ونتحقق من التغطية قبل حضورك حتى تعرف ما ستدفعه.'],
+  ['هل أستطيع الحضور بدون موعد؟','نعم خلال ساعات العمل، مع أولوية لأصحاب المواعيد. الحجز المسبق يختصر وقت الانتظار.'],
+  ['كيف أعدّل موعدي أو ألغيه؟','اتصل بالاستقبال قبل الموعد بيوم إن أمكن، ونقترح عليك أقرب وقت بديل.'],
+  ['هل أحتاج إلى الصيام قبل التحاليل؟','يعتمد على نوع التحليل. سكر الصائم مثلًا يحتاج عادة إلى صيام 8 ساعات مع السماح بالماء، ويخبرك الاستقبال بالتفاصيل عند التأكيد.'],
+  ['ماذا أفعل في الحالة الطارئة؟','ألم الصدر الشديد، وصعوبة التنفس، وفقدان الوعي، والنزيف الذي لا يتوقف حالات لا تنتظر موعد العيادة. اتصل بالإسعاف على 997 فورًا.']
+];
+const ARTS = [
+  { img:'art1', t:'حرارة طفلك: متى تراجع الطبيب؟', s:'العمر وحالة الطفل أهم من الرقم وحده.', l:['إذا كان عمره أقل من 3 أشهر وحرارته 38 أو أكثر، فراجع الطبيب فورًا ولا تنتظر.','راجع الطبيب إذا استمرت الحرارة أكثر من ثلاثة أيام أو عادت بعد أن اختفت.','قدّم له السوائل باستمرار، وألبسه ملابس خفيفة.','احسب جرعة خافض الحرارة حسب الوزن، ولا تعطه الأسبرين.'], w:'صعوبة التنفس، أو الخمول الشديد، أو التشنج، أو تيبس الرقبة تستدعي الطوارئ مباشرة.' },
+  { img:'art2', t:'قياس الضغط في البيت بطريقة صحيحة', s:'خطوات بسيطة تجعل القراءة أدق.', l:['اجلس بهدوء خمس دقائق قبل القياس، وتجنب القهوة والتدخين قبله بنصف ساعة.','أسند ظهرك، وضع قدميك على الأرض دون أن تضع ساقًا فوق الأخرى.','أسند ذراعك بمستوى القلب، والبس السوار على الجلد مباشرة.','خذ قراءتين بينهما دقيقة، وسجلهما مع الوقت لتعرضهما على طبيبك.'], w:'قراءة 180/120 أو أعلى مع ألم في الصدر أو ضيق تنفس أو ضعف مفاجئ حالة طارئة.' },
+  { img:'art3', t:'كيف تستفيد من عشر دقائق مع الطبيب', s:'تحضير قصير قبل الموعد يوفر عليك زيارة أخرى.', l:['اكتب أهم ثلاثة أسئلة لديك، وابدأ بالأهم.','سجّل متى بدأت الأعراض، وما الذي يزيدها أو يخففها.','أحضر أدويتك أو صورها، ومعها المكملات والأعشاب.','قبل أن تخرج، أعد على الطبيب ما فهمته من الخطة.'], w:'أخبر الطبيب دائمًا عن أي حساسية من دواء، حتى لو كانت قديمة.' }
+];
+
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const ticks=l=>`<ul class="ticks">${l.map(x=>`<li>${ic('ok')}<span>${x}</span></li>`).join('')}</ul>`;
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const svc=id=>SERVICES.find(s=>s.id===id);
+const hr=h=>{const H=Math.floor(h),m=h%1?'30':'00';return `${H%12||12}:${m} ${H<12?'ص':'م'}`};
+/* الوقت بتوقيت الرياض مهما كان جهاز الزائر */
+const now=()=>new Date(Date.now()+3*36e5);
+const key=d=>d.toISOString().slice(0,10);
+const dlabel=k=>{const d=new Date(k+'T00:00:00Z');return `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`};
+const hourNow=()=>{const n=now();return n.getUTCHours()+n.getUTCMinutes()/60};
+const next14=()=>Array.from({length:14},(_,i)=>key(new Date(now().getTime()+i*864e5)));
+const slots=k=>{const w=new Date(k+'T00:00:00Z').getUTCDay(),h=CLINIC.hours[w];if(!h)return[];const a=[];for(let t=h[0];t<h[1];t+=.5)if(k!==key(now())||t>hourNow()+1)a.push(t);return a};
+const free=(id,k)=>svc(id).days.includes(new Date(k+'T00:00:00Z').getUTCDay())&&slots(k).length>0;
+const first=id=>next14().find(k=>free(id,k));
+
+/* بيانات التواصل */
+$$('[data-c]').forEach(e=>e.textContent=CLINIC[e.dataset.c]);
+$$('[data-tel]').forEach(e=>e.href='tel:'+CLINIC.phone.replace(/\D/g,''));
+$$('[data-mail]').forEach(e=>e.href='mailto:'+CLINIC.email);
+
+/* مفتوح الآن */
+const tick=()=>{const w=now().getUTCDay(),h=CLINIC.hours[w],t=hourNow(),o=h&&t>=h[0]&&t<h[1];let x;
+  if(o)x=`مفتوح الآن حتى ${hr(h[1])}`;else if(h&&t<h[0])x=`يفتح اليوم ${hr(h[0])}`;
+  else{let i=1;while(i<8&&!CLINIC.hours[(w+i)%7])i++;x=`مغلق الآن، يفتح ${i===1?'غدًا':DAYS[(w+i)%7]} ${hr(CLINIC.hours[(w+i)%7][0])}`}
+  $('#state').className='state'+(o?' open':'');$('#state span').textContent=x;
+  $('#hours').innerHTML=[6,0,1,2,3,4,5].map(d=>`<div class="${d===w?'today':''}"><dt>${DAYS[d]}</dt><dd>${CLINIC.hours[d]?hr(CLINIC.hours[d][0])+' – '+hr(CLINIC.hours[d][1]):'مغلق'}</dd></div>`).join('')};
+tick();setInterval(tick,60000);
+
+/* المحتوى */
+$('#mq').innerHTML=[...SERVICES,...SERVICES,...SERVICES,...SERVICES].map(s=>`<span>${s.t}</span>`).join('');
+$('#tiles').insertAdjacentHTML('beforeend',TILES.map(t=>`<figure><img src="img/${t[0]}.jpg" alt="" loading="lazy"><figcaption><h3>${t[1]}</h3>${t[2]}</figcaption></figure>`).join(''));
+const dd=d=>d.length===7?'كل أيام الأسبوع':d.length===6&&!d.includes(5)?'يوميًا عدا الجمعة':d.map(x=>DAYS[x]).join('، ');
+$('#docs').innerHTML=TEAM.map(d=>`<li><figure><img src="img/${d.img}.jpg" alt="" loading="lazy" style="object-position:50% 12%"></figure><div><h3>${d.name?esc(d.name)+'<br>':''}${d.role}</h3><p>${d.d}</p><small>${dd(svc(d.svc).days)}</small><button type="button" data-book="${d.svc}">احجز ${ic('go')}</button></div></li>`).join('');
+$('#pk').innerHTML=PACKS.map((p,i)=>`<li class="c${p.m?' m':''}"><h3>${p.t}</h3><p class="pr">${p.p} <small>ريال</small></p>${ticks(p.l)}<button type="button" class="btn${p.m?'':' line'}" data-book="${p.svc}" data-pack="${i}">اطلب الباقة</button></li>`).join('');
+$('#faqs').innerHTML=FAQ.map((f,i)=>`<details name="faq"${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+$('#arts').innerHTML=ARTS.map((a,i)=>`<li><figure><img src="img/${a.img}.jpg" alt="" loading="lazy"></figure><h3>${a.t}</h3><p>${a.s}</p><button type="button" class="more" data-art="${i}">اقرأ المقال ${ic('go')}</button></li>`).join('');
+
+/* التخصصات */
+let tab='family';
+const tabs=()=>{$('#tabs').innerHTML=SERVICES.map(s=>`<button type="button" role="tab" id="t-${s.id}" data-tab="${s.id}" aria-controls="pane" aria-selected="${s.id===tab}" tabindex="${s.id===tab?0:-1}">${ic(s.id)}${s.t}</button>`).join('');
+  const s=svc(tab);$('#pane').setAttribute('aria-labelledby','t-'+tab);
+  $('#pane').innerHTML=`<div class="b"><h3>${s.t}</h3><p>${s.d}</p>${ticks(s.l)}<p><b>أيام العيادة:</b> ${dd(s.days)}</p><button type="button" class="btn" data-book="${s.id}">احجز في ${s.t}</button></div><figure><img src="img/${s.img}.jpg" alt=""></figure>`};
+tabs();
+$('#tabs').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowLeft:1,ArrowUp:-1,ArrowRight:-1}[e.key];if(!d)return;e.preventDefault();const i=SERVICES.findIndex(s=>s.id===tab);tab=SERVICES[(i+d+SERVICES.length)%SERVICES.length].id;tabs();$('#t-'+tab).focus()});
+
+/* الحجز */
+let B={svc:'family',day:'',time:null,name:'',phone:'',note:'',pack:'',done:false,err:''};
+const start=d=>{if(d&&d.svc&&svc(d.svc))B={...B,...d};if(!B.day||!next14().includes(B.day)||!free(B.svc,B.day)){B.day=first(B.svc);B.time=null}
+  $('#f-name').value=B.name;$('#f-phone').value=B.phone;$('#f-note').value=B.note;book()};
+const book=()=>{
+  const sc=$('#b-day').scrollLeft;
+  $('#b-svc').innerHTML=SERVICES.map(s=>`<button type="button" data-s="${s.id}" aria-pressed="${s.id===B.svc}">${s.t}</button>`).join('');
+  $('#b-day').innerHTML=next14().map((k,i)=>{const d=new Date(k+'T00:00:00Z');return `<button type="button" data-d="${k}" aria-pressed="${k===B.day}" ${free(B.svc,k)?'':'disabled'}>${i?DAYS[d.getUTCDay()]:'اليوم'}<b>${d.getUTCDate()}</b>${MON[d.getUTCMonth()]}</button>`}).join('');
+  $('#b-day').scrollLeft=sc;
+  $('#b-time').innerHTML=slots(B.day).filter(t=>t%1===0).map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===B.time}">${hr(t)}</button>`).join('');
+  $('#q-svc').value=B.svc;$('#q-day').textContent=dlabel(first(B.svc));sum()};
+const text=()=>`طلب موعد في ${CLINIC.name}\nالتخصص: ${svc(B.svc).t}${B.pack?'\nالباقة: '+B.pack:''}\nاليوم: ${dlabel(B.day)}\nالوقت المفضل: ${hr(B.time)}\nالاسم: ${B.name}\nالجوال: ${B.phone}${B.note?'\nسبب الزيارة: '+B.note:''}`;
+const sum=()=>{$('#sum').innerHTML=`<h3>${B.done?'طلبك جاهز للإرسال':'ملخص الموعد'}</h3><dl><div><dt>التخصص</dt><dd>${svc(B.svc).t}</dd></div>${B.pack?`<div><dt>الباقة</dt><dd>${esc(B.pack)}</dd></div>`:''}<div><dt>اليوم</dt><dd>${dlabel(B.day)}</dd></div><div><dt>الوقت</dt><dd>${B.time===null?'لم يُحدد':hr(B.time)}</dd></div>${B.done?`<div><dt>الاسم</dt><dd>${esc(B.name)}</dd></div><div><dt>الجوال</dt><dd class="ltr">${esc(B.phone)}</dd></div>`:''}</dl>`+
+  (B.done?(CLINIC.whatsapp?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${CLINIC.whatsapp}?text=${encodeURIComponent(text())}">أرسل عبر واتساب</a>`:'')+`<button type="button" class="btn ${CLINIC.whatsapp?'line':''}" id="copy">انسخ الطلب</button><button type="button" class="btn line" id="edit">عدّل الطلب</button><p>${CLINIC.whatsapp?'يتأكد الموعد بعد رد الاستقبال.':'لم يُرسل الطلب بعد. انسخه وأرسله إلى العيادة، أو اتصل بالاستقبال.'}</p>`
+  :`<button type="submit" form="form" class="btn">جهّز الطلب</button><p class="err" role="alert">${B.err}</p><p>هذا طلب موعد، ويتأكد بعد تواصل الاستقبال معك.</p>`)};
+const keep=()=>window.claude?.hot?.snapshot?.(()=>({...B,done:false,err:''}));
+const pick=id=>{B.svc=id;B.done=false;B.err='';if(!free(id,B.day)){B.day=first(id);B.time=null}book();keep()};
+
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+  if(d.tab){tab=d.tab;tabs();$('#t-'+tab).focus({preventScroll:true})}
+  else if(d.book){B.pack=d.pack?PACKS[d.pack].t:'';pick(d.book);$('#booking').scrollIntoView()}
+  else if(d.s){B.pack='';pick(d.s);$(`[data-s=${d.s}]`).focus({preventScroll:true})}
+  else if(d.d){B.day=d.d;if(!slots(d.d).includes(B.time))B.time=null;B.done=false;book();keep();$(`[data-d="${d.d}"]`).focus({preventScroll:true})}
+  else if(d.t){B.time=+d.t;B.done=false;B.err='';book();keep();$(`[data-t="${d.t}"]`).focus({preventScroll:true})}
+  else if(d.art){const a=ARTS[d.art];$('#dlg-b').innerHTML=`<button type="button" class="btn x" id="close">إغلاق</button><h2 id="dlg-t">${a.t}</h2>${ticks(a.l)}<p class="w2">${a.w}</p>`;$('#dlg').showModal()}
+  else if(b.id==='close')$('#dlg').close();
+  else if(b.id==='edit'){B.done=false;sum();$('#f-name').focus()}
+  else if(b.id==='copy')navigator.clipboard.writeText(text()).then(()=>b.textContent='تم النسخ',()=>b.textContent='تعذر النسخ، اتصل بالاستقبال');
+  else if(b.id==='menu'){const o=$('#nav').classList.toggle('show');b.setAttribute('aria-expanded',o)}
+  if(b.closest('#nav')){$('#nav').classList.remove('show');$('#menu').setAttribute('aria-expanded','false')}});
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+$('#q-svc').innerHTML=SERVICES.map(s=>`<option value="${s.id}">${s.t}</option>`).join('');
+$('#q-svc').addEventListener('change',e=>{B.pack='';pick(e.target.value)});
+$('#quick').addEventListener('submit',e=>{e.preventDefault();$('#booking').scrollIntoView()});
+for(const f of['name','phone','note'])$('#f-'+f).addEventListener('input',e=>{B[f]=e.target.value;if(B.done||B.err){B.done=false;B.err='';sum()}keep()});
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+  const p=B.phone.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[^\d]/g,'').replace(/^(00)?966/,'0').replace(/^5/,'05');
+  let f='';B.err='';
+  if(B.time===null){B.err='اختر الوقت المفضل أولًا.';f='#b-time button'}
+  else if(B.name.trim().length<2){B.err='اكتب اسمك حتى نعرف صاحب الموعد.';f='#f-name'}
+  else if(!/^05\d{8}$/.test(p)){B.err='اكتب رقم جوال من 10 أرقام يبدأ بـ 05.';f='#f-phone'}
+  else{B.phone=p;B.name=B.name.trim();B.done=true}
+  sum();if(f)$(f)?.focus();else $('#sum').scrollIntoView({block:'center'})});
+
+/* ظهور كلمات العناوين تدريجيًا */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.2});
+  $$('[data-words]').forEach(h=>{h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${i*35}ms">${w}</span>`).join(' ');io.observe(h)});
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
